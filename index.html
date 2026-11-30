@@ -1,0 +1,1618 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>मेरा संसार (Pro-Gamer 3D Edition V4) — GYANU AI By Rishi Sir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Devanagari:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --theme-grad: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+      --theme-color: #16a34a;
+      --theme-border: #86efac;
+      --theme-soft: #f0fdf4;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', 'Noto Sans Devanagari', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: linear-gradient(180deg, #bae6fd 0%, #e0f2fe 45%, #fef9c3 100%);
+      min-height: 100vh;
+      color: #0f172a;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+      position: relative;
+    }
+
+    /* ================= ANIMATED SKY BACKGROUND ================= */
+    .sky-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .cloud {
+      position: absolute;
+      font-size: 3.6rem;
+      opacity: 0.65;
+      filter: drop-shadow(0 6px 8px rgba(255,255,255,0.6));
+      animation: driftCloud linear infinite;
+    }
+    .c1 { top: 6%; left: -20%; animation-duration: 28s; }
+    .c2 { top: 18%; left: -25%; font-size: 2.7rem; animation-duration: 36s; animation-delay: -10s; }
+    .c3 { top: 34%; left: -20%; font-size: 3.1rem; animation-duration: 32s; animation-delay: -18s; }
+
+    @keyframes driftCloud {
+      from { transform: translateX(0); }
+      to { transform: translateX(135vw); }
+    }
+
+    .app-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ================= START BRANDING & NAME MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10000;
+      padding: 14px;
+    }
+    .modal-backdrop.hidden { display: none; }
+
+    .start-card {
+      background: #ffffff;
+      border: 5px solid #fbbf24;
+      border-radius: 30px;
+      padding: 20px 18px;
+      width: 100%;
+      max-width: 455px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      max-height: 94vh;
+      overflow-y: auto;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.78); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .start-logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 4px solid #4f46e5;
+      margin: 0 auto 8px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.25);
+      animation: floatGentle 2.2s ease-in-out infinite;
+    }
+    .start-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .brand-pill {
+      display: inline-block;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .start-card h1 {
+      font-size: 1.62rem;
+      font-weight: 800;
+      color: #ea580c;
+      line-height: 1.25;
+    }
+    .start-sub {
+      font-size: 0.88rem;
+      color: #475569;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .name-box {
+      background: #f8fafc;
+      border: 2.5px dashed #818cf8;
+      border-radius: 18px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+    .name-box label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #312e81;
+      margin-bottom: 6px;
+    }
+    .name-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 2.5px solid #cbd5e1;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-align: center;
+      color: #0f172a;
+      outline: none;
+    }
+    .name-input:focus { border-color: #4f46e5; }
+
+    .btn-play-big {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #ffffff;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 7px 0 #15803d, 0 14px 24px rgba(22, 163, 74, 0.35);
+      animation: bounceBtn 1.8s infinite;
+    }
+    .btn-play-big:active { transform: translateY(5px); box-shadow: 0 2px 0 #15803d; }
+
+    @keyframes bounceBtn {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .wa-promo-box {
+      margin-top: 14px;
+      background: #ecfdf5;
+      border: 2px solid #34d399;
+      border-radius: 16px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #065f46;
+      line-height: 1.45;
+    }
+    .wa-promo-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      background: #25D366;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+      border: none;
+      cursor: pointer;
+    }
+
+    /* ================= TOP HEADER ================= */
+    .top-bar {
+      background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0d9488 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      box-shadow: 0 8px 20px rgba(49, 46, 129, 0.28);
+    }
+
+    .kid-profile { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .mini-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 2.5px solid #5eead4;
+      background: #fff;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .mini-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .kid-meta { min-width: 0; }
+    .kid-brand { font-size: 0.68rem; opacity: 0.92; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .badge-chip {
+      background: rgba(250, 204, 21, 0.25);
+      border: 1px solid #fde047;
+      color: #fef08a;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.65rem;
+      font-weight: 800;
+    }
+    .kid-name-btn {
+      background: none;
+      border: none;
+      color: #fde047;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      max-width: 145px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-controls { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .intro-top-btn {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      border: 2px solid #fde68a;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .star-pill {
+      background: #fef3c7;
+      color: #b45309;
+      border: 2px solid #fbbf24;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.45);
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ================= CATEGORY & LANG BAR ================= */
+    .cat-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 10px 2px 6px;
+      scrollbar-width: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      background: #ffffff;
+      border: 3px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 7px 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #334155;
+      box-shadow: 0 4px 0 #cbd5e1;
+      transition: transform 0.15s;
+    }
+    .cat-pill.active {
+      background: var(--theme-grad);
+      color: #ffffff;
+      border-color: #ffffff;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+      transform: translateY(-2px);
+    }
+
+    .lang-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 4px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cat-heading {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #1e293b;
+      background: rgba(255,255,255,0.82);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .lang-pills {
+      display: flex;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .lang-btn {
+      padding: 4px 10px;
+      border: none;
+      border-radius: 999px;
+      background: transparent;
+      color: #64748b;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: #0d9488; color: #fff; }
+
+    /* ================= REAL LOCAL PHOTO STYLING ================= */
+    .real-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 18px;
+      pointer-events: none;
+      display: block;
+    }
+    .photo-frame-lg {
+      width: 184px;
+      height: 184px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 4px solid #ffffff;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-frame-sm {
+      width: 104px;
+      height: 104px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.14);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-frame-balloon {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid rgba(255,255,255,0.92);
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    /* ================= MODE 1: 3D CUBE WITH 6 ROTATION DIRECTIONS ================= */
+    .cube-arena {
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(6px);
+      border: 4px solid #ffffff;
+      border-radius: 30px;
+      padding: 14px 12px 18px;
+      text-align: center;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.12);
+      touch-action: pan-y;
+    }
+
+    .arena-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .cube-counter {
+      background: var(--theme-grad);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .auto-btn {
+      background: #ffffff;
+      color: #4f46e5;
+      border: 2.5px solid #4f46e5;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .auto-btn.on {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #ef4444;
+      animation: pulseAuto 1.2s infinite;
+    }
+    @keyframes pulseAuto { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+
+    .shape-stage {
+      width: 224px;
+      height: 224px;
+      margin: 18px auto 20px;
+      perspective: 1000px;
+      cursor: pointer;
+      animation: floatStage 2.8s ease-in-out infinite;
+    }
+    @keyframes floatStage {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .cube-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    /* 6 DISTINCT SMOOTH 3D CUBE ROTATION DIRECTIONS */
+    .cube-3d.rot-lr    { animation: spinLR 12s linear infinite; }
+    .cube-3d.rot-rl    { animation: spinRL 12s linear infinite; }
+    .cube-3d.rot-bt    { animation: spinBT 12s linear infinite; }
+    .cube-3d.rot-tb    { animation: spinTB 12s linear infinite; }
+    .cube-3d.rot-diag  { animation: spinDiag 14s linear infinite; }
+    .cube-3d.rot-multi { animation: spinMulti 15s linear infinite; }
+
+    @keyframes spinLR    { from { transform: rotateX(-10deg) rotateY(0deg); }   to { transform: rotateX(-10deg) rotateY(360deg); } }
+    @keyframes spinRL    { from { transform: rotateX(-10deg) rotateY(360deg); } to { transform: rotateX(-10deg) rotateY(0deg); } }
+    @keyframes spinBT    { from { transform: rotateY(-12deg) rotateX(0deg); }   to { transform: rotateY(-12deg) rotateX(360deg); } }
+    @keyframes spinTB    { from { transform: rotateY(-12deg) rotateX(360deg); } to { transform: rotateY(-12deg) rotateX(0deg); } }
+    @keyframes spinDiag  { from { transform: rotate3d(1, 1, 0, 0deg); }         to { transform: rotate3d(1, 1, 0, 360deg); } }
+    @keyframes spinMulti {
+      0%   { transform: rotateX(0deg) rotateY(0deg); }
+      50%  { transform: rotateX(180deg) rotateY(180deg); }
+      100% { transform: rotateX(360deg) rotateY(360deg); }
+    }
+
+    .cube-3d.fast-spin {
+      animation: fastBurstSpin 0.85s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+    @keyframes fastBurstSpin {
+      0%   { transform: rotateX(-10deg) rotateY(0deg) scale(1); }
+      50%  { transform: rotateX(18deg) rotateY(190deg) scale(1.12); }
+      100% { transform: rotateX(-10deg) rotateY(360deg) scale(1); }
+    }
+
+    .cube-face {
+      position: absolute;
+      width: 224px;
+      height: 224px;
+      border-radius: 26px;
+      border: 5px solid #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backface-visibility: hidden;
+      box-shadow: inset 0 0 24px rgba(255,255,255,0.65), 0 12px 26px rgba(0,0,0,0.16);
+      background: linear-gradient(145deg, #ffffff 0%, var(--theme-soft) 100%);
+    }
+    .f-front  { transform: rotateY(0deg) translateZ(112px); }
+    .f-back   { transform: rotateY(180deg) translateZ(112px); }
+    .f-right  { transform: rotateY(90deg) translateZ(112px); }
+    .f-left   { transform: rotateY(-90deg) translateZ(112px); }
+    .f-top    { transform: rotateX(90deg) translateZ(112px); }
+    .f-bottom { transform: rotateX(-90deg) translateZ(112px); }
+
+    .cube-label-hi { font-size: 1.65rem; font-weight: 800; color: #0f172a; margin-top: 4px; }
+    .cube-label-en { font-size: 1.12rem; font-weight: 800; color: #4f46e5; }
+    .cube-fact-pill {
+      display: inline-block;
+      margin-top: 5px;
+      background: #fef3c7;
+      border: 2px solid #fbbf24;
+      color: #92400e;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+    .swipe-hint { font-size: 0.72rem; color: #64748b; font-weight: 700; margin-top: 6px; }
+
+    .cube-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .nav-big-btn {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #312e81;
+    }
+    .nav-big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #312e81; }
+    .speak-big-btn {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      border: none;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #c2410c;
+    }
+    .speak-big-btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #c2410c; }
+
+    /* ================= MODE 2: 3D GLOSSY BALLOON ARCADE ================= */
+    .balloon-arena {
+      display: none;
+      margin-top: 10px;
+      background: linear-gradient(180deg, #0284c7 0%, #38bdf8 48%, #bae6fd 82%, #dcfce7 100%);
+      border: 4px solid #ffffff;
+      border-radius: 28px;
+      height: 455px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(2, 132, 199, 0.3);
+    }
+    .balloon-arena.active { display: block; }
+
+    /* Scenic Sun & Green Hills inside Balloon Arena */
+    .arena-sun {
+      position: absolute;
+      top: 62px;
+      right: 18px;
+      font-size: 3.1rem;
+      animation: spinSun 18s linear infinite;
+      pointer-events: none;
+      z-index: 1;
+      filter: drop-shadow(0 0 14px #fde047);
+    }
+    @keyframes spinSun { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .arena-hills {
+      position: absolute;
+      bottom: -24px;
+      left: -10%;
+      width: 120%;
+      height: 85px;
+      background: radial-gradient(ellipse at 30% 100%, #22c55e 55%, transparent 56%),
+                  radial-gradient(ellipse at 75% 100%, #16a34a 58%, transparent 59%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .balloon-hud {
+      position: relative;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.95);
+      margin: 10px;
+      padding: 9px 14px;
+      border-radius: 20px;
+      border: 3px solid #f59e0b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+    }
+    .balloon-target-text { font-size: 1.05rem; font-weight: 800; color: #78350f; }
+
+    /* 3D Glossy Foil/Glass Balloon */
+    .balloon-3d {
+      position: absolute;
+      bottom: -165px;
+      width: 114px;
+      height: 132px;
+      border-radius: 50% 50% 48% 48% / 44% 44% 56% 56%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow:
+        inset -14px -16px 26px rgba(0, 0, 0, 0.28),
+        inset 12px 12px 22px rgba(255, 255, 255, 0.65),
+        0 14px 24px rgba(0, 0, 0, 0.24);
+      animation: riseBalloon3D linear forwards;
+      z-index: 6;
+    }
+    /* Specular 3D Gloss Highlight */
+    .balloon-3d::before {
+      content: '';
+      position: absolute;
+      top: 14px;
+      left: 18px;
+      width: 24px;
+      height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0));
+      transform: rotate(-22deg);
+      pointer-events: none;
+    }
+    /* Balloon Knot */
+    .balloon-knot {
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 10px;
+      background: inherit;
+      clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+    }
+    /* Wavy String */
+    .balloon-string {
+      position: absolute;
+      bottom: -44px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 18px;
+      height: 38px;
+      pointer-events: none;
+    }
+    .balloon-lbl {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.75);
+      margin-top: 3px;
+    }
+
+    @keyframes riseBalloon3D {
+      0%   { transform: translateY(0) translateX(0) rotate(-3deg) scale(var(--b-scale, 1)); }
+      25%  { transform: translateY(-155px) translateX(16px) rotate(4deg) scale(var(--b-scale, 1)); }
+      50%  { transform: translateY(-310px) translateX(-14px) rotate(-4deg) scale(var(--b-scale, 1)); }
+      75%  { transform: translateY(-465px) translateX(12px) rotate(3deg) scale(var(--b-scale, 1)); }
+      100% { transform: translateY(-630px) translateX(-8px) rotate(-2deg) scale(var(--b-scale, 1)); }
+    }
+
+    /* 3D Pop Shockwave Ring */
+    .pop-ring {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 6px solid #fde047;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      animation: shockwave 0.55s ease-out forwards;
+    }
+    @keyframes shockwave {
+      0%   { width: 24px; height: 24px; opacity: 1; border-width: 7px; }
+      100% { width: 135px; height: 135px; opacity: 0; border-width: 1px; }
+    }
+
+    /* ================= MODE 3: BOUNCY REAL-PHOTO CARDS GRID ================= */
+    .cards-grid {
+      display: none;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .cards-grid.active { display: grid; }
+    @media (min-width: 640px) {
+      .cards-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .evs-card {
+      background: #ffffff;
+      border: 3.5px solid var(--theme-border);
+      border-radius: 24px;
+      padding: 13px 10px;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 7px 0 var(--theme-border), 0 10px 18px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: cardBreathe 3.2s ease-in-out infinite;
+    }
+    .evs-card:nth-child(even) { animation-delay: -1.6s; }
+    .evs-card:active { transform: scale(0.94) !important; }
+
+    @keyframes cardBreathe {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .card-hi { font-size: 1.12rem; font-weight: 800; color: #0f172a; margin-top: 6px; }
+    .card-en { font-size: 0.86rem; font-weight: 700; color: #4f46e5; }
+
+    /* ================= BOTTOM ARCADE NAVIGATION DOCK ================= */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 3px solid #cbd5e1;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      z-index: 900;
+      box-shadow: 0 -6px 20px rgba(0,0,0,0.08);
+    }
+    .dock-btn {
+      flex: 1;
+      max-width: 190px;
+      border: 2.5px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 8px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: #475569;
+      transition: all 0.2s;
+    }
+    .dock-btn .d-ico { font-size: 1.35rem; line-height: 1; }
+    .dock-btn.active {
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #ffffff;
+      border-color: #4f46e5;
+      transform: translateY(-4px);
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
+    }
+
+    /* ================= MILESTONE & CONFETTI ================= */
+    .milestone-card {
+      background: #ffffff;
+      border: 5px solid #fbbf24;
+      border-radius: 30px;
+      padding: 24px 18px;
+      max-width: 410px;
+      width: 100%;
+      text-align: center;
+      animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .confetti-piece {
+      position: fixed;
+      width: 11px;
+      height: 11px;
+      top: -12px;
+      z-index: 10001;
+      pointer-events: none;
+      border-radius: 3px;
+      animation: fall 2.1s linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(105vh) rotate(720deg); opacity: 0; } }
+
+    .star-burst {
+      position: fixed;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #f59e0b;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.25);
+      pointer-events: none;
+      z-index: 9998;
+      animation: floatUp 1s ease-out forwards;
+    }
+    @keyframes floatUp {
+      0% { transform: translate(-50%, 0) scale(0.8); opacity: 1; }
+      100% { transform: translate(-50%, -70px) scale(1.35); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ANIMATED SKY CLOUDS -->
+<div class="sky-bg">
+  <div class="cloud c1">☁️</div>
+  <div class="cloud c2">☁️</div>
+  <div class="cloud c3">☁️</div>
+</div>
+
+<!-- 1. START BRANDING & STUDENT NAME DIALOG BOX -->
+<div class="modal-backdrop" id="startModal" onclick="tryStartIntroOnFirstTap()">
+  <div class="start-card">
+    <div class="start-logo">
+      <img src="gyanu_ai_logo.jpg" alt="GYANU AI Logo" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%23312e81%22/><text x=%2260%22 y=%2256%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2218%22 fill=%22%235eead4%22 text-anchor=%22middle%22>Gyanu AI</text><text x=%2260%22 y=%2278%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2211%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>By Rishi Sir</text></svg>';" />
+    </div>
+    <span class="brand-pill">🦉 GYANU AI By Rishi Sir • 3D Game Zone</span>
+    <h1>🧩 मेरा संसार (3D)</h1>
+    <p class="start-sub">असली तस्वीरें + 3D घूमता डिब्बा + 3D गुब्बारे फोड़ो!</p>
+
+    <div class="name-box">
+      <label for="studentNameInput">👧👦 नन्हे उस्ताद का नाम लिखें:</label>
+      <input type="text" id="studentNameInput" class="name-input" placeholder="यहाँ नाम लिखें (जैसे: ख़ुशी, आरव)..." maxlength="22" />
+    </div>
+
+    <button class="btn-play-big" onclick="startGame()">🚀 चलो खेलें!</button>
+
+    <div class="wa-promo-box">
+      📲 To get more learning games like these, please WhatsApp <strong>Rishi Garg : 9251477188</strong>
+      <br>
+      <a href="https://wa.me/919251477188?text=Hello%20Rishi%20Sir%2C%20please%20send%20more%20learning%20games%20like%20Mera%20Sansar!" target="_blank" rel="noopener noreferrer" class="wa-promo-link">
+        💬 WhatsApp Rishi Garg: 9251477188
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- MILESTONE CELEBRATION MODAL WITH BADGE & WHATSAPP SHARE -->
+<div class="modal-backdrop hidden" id="milestoneModal">
+  <div class="milestone-card">
+    <div style="font-size:4rem;" id="msBadgeIcon">🏆👏🌟</div>
+    <h2 id="msTitle" style="color:#ea580c;font-size:1.5rem;">शाबाश! 10 स्टार पूरे!</h2>
+    <p id="msText" style="margin:8px 0 14px;font-weight:700;color:#334155;">आपने नया बैज जीत लिया है!</p>
+    <button class="wa-promo-link" onclick="shareScoreWhatsApp()" style="margin-bottom:12px;padding:10px 18px;font-size:0.9rem;">
+      📲 WhatsApp पर स्कोर शेयर करें
+    </button>
+    <button class="btn-play-big" onclick="closeMilestone()" style="animation:none;padding:12px 18px;font-size:1.05rem;">आगे खेलें! 🚀</button>
+  </div>
+</div>
+
+<div class="app-wrap">
+  <!-- TOP HEADER WITH INTRO BUTTON & COLLECTIBLE BADGE -->
+  <header class="top-bar">
+    <div class="kid-profile">
+      <div class="mini-logo">
+        <img src="gyanu_ai_logo.jpg" alt="GYANU AI" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%23312e81%22/><text x=%2260%22 y=%2256%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2218%22 fill=%22%235eead4%22 text-anchor=%22middle%22>Gyanu AI</text><text x=%2260%22 y=%2278%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2211%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>By Rishi Sir</text></svg>';" />
+      </div>
+      <div class="kid-meta">
+        <div class="kid-brand">
+          <span>GYANU AI</span>
+          <span class="badge-chip" id="kidBadgeChip">🌱 नन्हा खोजी</span>
+        </div>
+        <button class="kid-name-btn" id="kidNameDisplay" onclick="openNameModal()">🎓 नन्हा उस्ताद ✏️</button>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <button class="intro-top-btn" onclick="playIntroAudio(true)" title="परिचय सुनें">🎧 परिचय</button>
+      <div class="star-pill">⭐ <span id="starCount">0</span></div>
+      <button class="icon-btn" id="soundBtn" onclick="toggleSound()">🔊</button>
+    </div>
+  </header>
+
+  <!-- 6 CATEGORY PILLS -->
+  <nav class="cat-strip" id="catStrip"></nav>
+
+  <!-- HEADING & LANGUAGE SWITCH -->
+  <div class="lang-row">
+    <div class="cat-heading" id="catHeading">🦁 जानवर (Animals)</div>
+    <div class="lang-pills">
+      <button class="lang-btn" id="langHi" onclick="setLang('hi')">हिंदी</button>
+      <button class="lang-btn" id="langEn" onclick="setLang('en')">Eng</button>
+      <button class="lang-btn active" id="langBoth" onclick="setLang('both')">दोनों</button>
+    </div>
+  </div>
+
+  <!-- MODE 1: 3D CUBE ARENA (6 DISTINCT ROTATION DIRECTIONS + 10s AUTO-PLAY) -->
+  <section class="cube-arena" id="cubeArena">
+    <div class="arena-top-bar">
+      <div class="cube-counter" id="cubeCounter">1 / 10 • 👇 3D डिब्बे को छुओ (+1 🌟)</div>
+      <button class="auto-btn" id="autoPlayBtn" onclick="toggleAutoPlay()">▶ Auto (10s)</button>
+    </div>
+
+    <div class="shape-stage" id="shapeStage" onclick="spinCube(event)">
+      <div class="cube-3d rot-lr" id="cube3d">
+        <div class="cube-face f-front" id="fFront"></div>
+        <div class="cube-face f-back" id="fBack"></div>
+        <div class="cube-face f-right" id="fRight"></div>
+        <div class="cube-face f-left" id="fLeft"></div>
+        <div class="cube-face f-top" id="fTop"></div>
+        <div class="cube-face f-bottom" id="fBottom"></div>
+      </div>
+    </div>
+
+    <div class="cube-label-hi" id="cubeHi">शेर</div>
+    <div class="cube-label-en" id="cubeEn">Lion</div>
+    <div class="cube-fact-pill" id="cubeFact">जंगल का राजा</div>
+    <div class="swipe-hint">👈 बाएँ-दाएँ स्वाइप करें या बटन दबाएँ 👉</div>
+
+    <div class="cube-nav">
+      <button class="nav-big-btn" onclick="stepCube(-1)">◀ पिछला</button>
+      <button class="speak-big-btn" onclick="speakCurrentCube()">🔊</button>
+      <button class="nav-big-btn" onclick="stepCube(1)">अगला ▶</button>
+    </div>
+  </section>
+
+  <!-- MODE 2: 3D GLOSSY BALLOON POP ARCADE -->
+  <section class="balloon-arena" id="balloonArena">
+    <div class="arena-sun">☀️</div>
+    <div class="arena-hills"></div>
+    <div class="balloon-hud">
+      <div class="balloon-target-text" id="balloonTargetText">🎈 फोड़ो: "शेर (Lion)"</div>
+      <button class="speak-big-btn" style="width:42px;height:42px;font-size:1.1rem;" onclick="speakBalloonTarget()">🔊</button>
+    </div>
+    <div id="balloonLayer"></div>
+  </section>
+
+  <!-- MODE 3: BOUNCY REAL-PHOTO CARDS GRID -->
+  <section class="cards-grid" id="cardsGrid"></section>
+</div>
+
+<!-- BOTTOM ARCADE NAVIGATION DOCK -->
+<div class="bottom-dock">
+  <button class="dock-btn active" id="dockCube" onclick="switchMode('cube')">
+    <span class="d-ico">🧊</span>
+    <span>3D डिब्बा</span>
+  </button>
+  <button class="dock-btn" id="dockBalloon" onclick="switchMode('balloon')">
+    <span class="d-ico">🎈</span>
+    <span>3D गुब्बारे</span>
+  </button>
+  <button class="dock-btn" id="dockGrid" onclick="switchMode('grid')">
+    <span class="d-ico">🖼️</span>
+    <span>सभी चित्र</span>
+  </button>
+</div>
+
+<script>
+const INTRO_FILE = 'intro for Sikho.mp3';
+
+function twemojiUrl(emoji) {
+  const cp = Array.from(emoji).map(c => c.codePointAt(0).toString(16)).filter(x => x !== 'fe0f').join('-');
+  return `https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/${cp}.svg`;
+}
+
+function renderLocalVisual(item, sizeType = 'lg') {
+  if (item.svg) {
+    const dim = sizeType === 'lg' ? 148 : (sizeType === 'balloon' ? 56 : 86);
+    return item.svg.replace('<svg ', `<svg width="${dim}" height="${dim}" `);
+  }
+  const frameCls = sizeType === 'lg' ? 'photo-frame-lg' : (sizeType === 'balloon' ? 'photo-frame-balloon' : 'photo-frame-sm');
+  const localSrc = `images/${item.img}`;
+  const fallback = twemojiUrl(item.ico);
+  return `
+    <div class="${frameCls}">
+      <img src="${localSrc}" alt="${item.en}" class="real-photo"
+           onerror="this.onerror=null; this.src='${fallback}'; this.style.objectFit='contain'; this.style.padding='8px';" />
+    </div>
+  `;
+}
+
+const CATEGORIES = [
+  {
+    id: 'animals', rot: 'rot-lr', icon: '🦁', short: 'जानवर', title: '🦁 जानवर (Animals)',
+    grad: 'linear-gradient(135deg, #16a34a 0%, #22c55e 100%)', border: '#86efac', soft: '#f0fdf4',
+    items: [
+      { ico: '🦁', img: 'lion.jpg', hi: 'शेर', en: 'Lion', fact: 'जंगल का राजा' },
+      { ico: '🐘', img: 'elephant.jpg', hi: 'हाथी', en: 'Elephant', fact: 'बड़ी सूँड़ वाला' },
+      { ico: '🐄', img: 'cow.jpg', hi: 'गाय', en: 'Cow', fact: 'मीठा दूध देती है' },
+      { ico: '🐶', img: 'dog.jpg', hi: 'कुत्ता', en: 'Dog', fact: 'भौं-भौं करता है' },
+      { ico: '🐱', img: 'cat.jpg', hi: 'बिल्ली', en: 'Cat', fact: 'म्याऊँ-म्याऊँ' },
+      { ico: '🐒', img: 'monkey.jpg', hi: 'बंदर', en: 'Monkey', fact: 'पेड़ पर कूदता है' },
+      { ico: '🐯', img: 'tiger.jpg', hi: 'बाघ', en: 'Tiger', fact: 'हमारा राष्ट्रीय पशु' },
+      { ico: '🐎', img: 'horse.jpg', hi: 'घोड़ा', en: 'Horse', fact: 'तेज़ दौड़ता है' },
+      { ico: '🦆', img: 'duck.jpg', hi: 'बत्तख', en: 'Duck', fact: 'पानी में तैरती है' },
+      { ico: '🐸', img: 'frog.jpg', hi: 'मेंढक', en: 'Frog', fact: 'टर्र-टर्र करता है' }
+    ]
+  },
+  {
+    id: 'fruits', rot: 'rot-rl', icon: '🍎', short: 'फल-सब्ज़ी', title: '🍎 फल व सब्ज़ियाँ (Fruits & Veg)',
+    grad: 'linear-gradient(135deg, #ea580c 0%, #f97316 100%)', border: '#fdba74', soft: '#fff7ed',
+    items: [
+      { ico: '🍎', img: 'apple.jpg', hi: 'सेब', en: 'Apple', fact: 'लाल व सेहतमंद' },
+      { ico: '🥭', img: 'mango.jpg', hi: 'आम', en: 'Mango', fact: 'फलों का राजा' },
+      { ico: '🍌', img: 'banana.jpg', hi: 'केला', en: 'Banana', fact: 'पीला व मीठा' },
+      { ico: '🍇', img: 'grapes.jpg', hi: 'अंगूर', en: 'Grapes', fact: 'गुच्छे में लगते हैं' },
+      { ico: '🍉', img: 'watermelon.jpg', hi: 'तरबूज़', en: 'Watermelon', fact: 'गर्मी का रसीला फल' },
+      { ico: '🍊', img: 'orange.jpg', hi: 'संतरा', en: 'Orange', fact: 'खट्टा-मीठा फल' },
+      { ico: '🥔', img: 'potato.jpg', hi: 'आलू', en: 'Potato', fact: 'सब्ज़ियों का राजा' },
+      { ico: '🍅', img: 'tomato.jpg', hi: 'टमाटर', en: 'Tomato', fact: 'लाल-लाल टमाटर' },
+      { ico: '🥕', img: 'carrot.jpg', hi: 'गाजर', en: 'Carrot', fact: 'आँखों के लिए अच्छा' },
+      { ico: '🍆', img: 'brinjal.jpg', hi: 'बैंगन', en: 'Brinjal', fact: 'बैंगनी सब्ज़ी' }
+    ]
+  },
+  {
+    id: 'vehicles', rot: 'rot-bt', icon: '🚗', short: 'यातायात', title: '🚗 यातायात (Vehicles)',
+    grad: 'linear-gradient(135deg, #0284c7 0%, #38bdf8 100%)', border: '#7dd3fc', soft: '#f0f9ff',
+    items: [
+      { ico: '🚗', img: 'car.jpg', hi: 'कार', en: 'Car', fact: 'सड़क पर चलती है' },
+      { ico: '🚌', img: 'bus.jpg', hi: 'बस', en: 'Bus', fact: 'स्कूल ले जाती है' },
+      { ico: '🚂', img: 'train.jpg', hi: 'रेलगाड़ी', en: 'Train', fact: 'छुक-छुक पटरी पर' },
+      { ico: '✈️', img: 'aeroplane.jpg', hi: 'हवाई जहाज़', en: 'Aeroplane', fact: 'आसमान में उड़ता है' },
+      { ico: '🚢', img: 'ship.jpg', hi: 'जहाज़', en: 'Ship', fact: 'समुद्र में चलता है' },
+      { ico: '🚲', img: 'bicycle.jpg', hi: 'साइकिल', en: 'Bicycle', fact: 'दो पहियों वाली' },
+      { ico: '🚑', img: 'ambulance.jpg', hi: 'एम्बुलेंस', en: 'Ambulance', fact: 'अस्पताल ले जाती है' },
+      { ico: '🚓', img: 'police_car.jpg', hi: 'पुलिस कार', en: 'Police Car', fact: 'हमारी रक्षा करती है' }
+    ]
+  },
+  {
+    id: 'body', rot: 'rot-tb', icon: '👦', short: 'मेरा शरीर', title: '👦 मेरा शरीर (My Body)',
+    grad: 'linear-gradient(135deg, #db2777 0%, #f472b6 100%)', border: '#f9a8d4', soft: '#fdf2f8',
+    items: [
+      { ico: '👀', img: 'eyes.jpg', hi: 'आँखें', en: 'Eyes', fact: 'हम आँखों से देखते हैं' },
+      { ico: '👃', img: 'nose.jpg', hi: 'नाक', en: 'Nose', fact: 'हम नाक से सूँघते हैं' },
+      { ico: '👂', img: 'ears.jpg', hi: 'कान', en: 'Ears', fact: 'हम कानों से सुनते हैं' },
+      { ico: '✋', img: 'hand.jpg', hi: 'हाथ', en: 'Hand', fact: 'हम हाथ से लिखते हैं' },
+      { ico: '🦶', img: 'foot.jpg', hi: 'पैर', en: 'Foot', fact: 'हम पैरों से चलते हैं' },
+      { ico: '🦷', img: 'teeth.jpg', hi: 'दाँत', en: 'Teeth', fact: 'खाना चबाते हैं' },
+      { ico: '👄', img: 'lips.jpg', hi: 'होंठ', en: 'Lips', fact: 'हम बोलते व मुस्कुराते हैं' },
+      { ico: '🧠', img: 'brain.jpg', hi: 'दिमाग', en: 'Brain', fact: 'हम दिमाग से सोचते हैं' }
+    ]
+  },
+  {
+    id: 'helpers', rot: 'rot-diag', icon: '👨‍⚕️', short: 'सहायक', title: '👨‍⚕️ हमारे सहायक (Helpers)',
+    grad: 'linear-gradient(135deg, #7c3aed 0%, #a855f7 100%)', border: '#d8b4fe', soft: '#faf5ff',
+    items: [
+      { ico: '👨‍⚕️', img: 'doctor.jpg', hi: 'डॉक्टर', en: 'Doctor', fact: 'बीमार का इलाज करते हैं' },
+      { ico: '👩‍🏫', img: 'teacher.jpg', hi: 'टीचर', en: 'Teacher', fact: 'हमें पढ़ाते हैं' },
+      { ico: '👮', img: 'police.jpg', hi: 'पुलिस', en: 'Police', fact: 'हमारी सुरक्षा करते हैं' },
+      { ico: '👨‍🌾', img: 'farmer.jpg', hi: 'किसान', en: 'Farmer', fact: 'खेत में अन्न उगाते हैं' },
+      { ico: '👨‍🚒', img: 'firefighter.jpg', hi: 'फ़ायरफ़ाइटर', en: 'Firefighter', fact: 'आग बुझाते हैं' },
+      { ico: '👨‍✈️', img: 'pilot.jpg', hi: 'पायलट', en: 'Pilot', fact: 'हवाई जहाज़ उड़ाते हैं' },
+      { ico: '👨‍🍳', img: 'chef.jpg', hi: 'शेफ़', en: 'Chef', fact: 'स्वादिष्ट खाना बनाते हैं' },
+      { ico: '📮', img: 'postman.jpg', hi: 'डाकिया', en: 'Postman', fact: 'चिट्ठी लाते हैं' }
+    ]
+  },
+  {
+    id: 'shapes', rot: 'rot-multi', icon: '🌈', short: 'रंग-आकार', title: '🌈 रंग और आकार (Colours & Shapes)',
+    grad: 'linear-gradient(135deg, #d97706 0%, #eab308 100%)', border: '#fde047', soft: '#fefce8',
+    items: [
+      { svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#ef4444" stroke="#991b1b" stroke-width="5"/><circle cx="36" cy="42" r="5" fill="#fff"/><circle cx="64" cy="42" r="5" fill="#fff"/><path d="M36,62 Q50,74 64,62" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>', hi: 'लाल रंग', en: 'Red Colour', fact: 'सेब जैसा लाल' },
+      { svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#3b82f6" stroke="#1d4ed8" stroke-width="5"/><circle cx="36" cy="42" r="5" fill="#fff"/><circle cx="64" cy="42" r="5" fill="#fff"/><path d="M36,62 Q50,74 64,62" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>', hi: 'नीला रंग', en: 'Blue Colour', fact: 'आसमान जैसा नीला' },
+      { svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#facc15" stroke="#ca8a04" stroke-width="5"/><circle cx="36" cy="42" r="5" fill="#78350f"/><circle cx="64" cy="42" r="5" fill="#78350f"/><path d="M36,62 Q50,74 64,62" fill="none" stroke="#78350f" stroke-width="5" stroke-linecap="round"/></svg>', hi: 'पीला रंग', en: 'Yellow Colour', fact: 'सूरज जैसा पीला' },
+      { svg: '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#22c55e" stroke="#15803d" stroke-width="5"/><circle cx="36" cy="42" r="5" fill="#fff"/><circle cx="64" cy="42" r="5" fill="#fff"/><path d="M36,62 Q50,74 64,62" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>', hi: 'हरा रंग', en: 'Green Colour', fact: 'पत्ते जैसा हरा' },
+      { svg: '<svg viewBox="0 0 100 100"><rect x="14" y="14" width="72" height="72" rx="12" fill="#0ea5e9" stroke="#0369a1" stroke-width="5"/><circle cx="38" cy="44" r="5" fill="#fff"/><circle cx="62" cy="44" r="5" fill="#fff"/><path d="M38,64 Q50,74 62,64" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>', hi: 'चौकोर', en: 'Square', fact: 'चार बराबर भुजाएँ' },
+      { svg: '<svg viewBox="0 0 100 100"><polygon points="50,10 90,84 10,84" fill="#f97316" stroke="#c2410c" stroke-width="5"/><circle cx="42" cy="54" r="4.5" fill="#fff"/><circle cx="58" cy="54" r="4.5" fill="#fff"/><path d="M40,68 Q50,76 60,68" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/></svg>', hi: 'तिकोना', en: 'Triangle', fact: 'समोसे जैसा तिकोना' },
+      { svg: '<svg viewBox="0 0 100 100"><polygon points="50,8 61,36 92,36 67,55 76,86 50,67 24,86 33,55 8,36 39,36" fill="#facc15" stroke="#b45309" stroke-width="4.5"/></svg>', hi: 'तारा', en: 'Star', fact: 'आसमान में चमकता है' }
+    ]
+  }
+];
+
+const BADGES = [
+  { stars: 100, icon: '👑', label: '👑 ज्ञानू चैंपियन' },
+  { stars: 70,  icon: '🏆', label: '🏆 मेघावी स्टार' },
+  { stars: 50,  icon: '🌟', label: '🌟 स्मार्ट स्टार' },
+  { stars: 30,  icon: '🚀', label: '🚀 सुपर किड' },
+  { stars: 10,  icon: '🦁', label: '🦁 जंगल स्टार' }
+];
+const MILESTONES = [10, 30, 50, 70, 100];
+const STORAGE_KEY = 'gyanu_evs_mera_sansar_v4';
+
+let state = { name: 'नन्हा उस्ताद', stars: 0, reachedMilestones: [] };
+try {
+  const s = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+  if (s) state = Object.assign(state, s);
+} catch (e) {}
+
+let currentCatIdx = 0;
+let cubeItemIdx = 0;
+let currentMode = 'cube';
+let currentLang = 'both';
+let soundOn = true;
+
+let autoPlayTimer = null;
+let balloonTarget = null;
+let balloonInterval = null;
+const BALLOON_GRADS = [
+  'radial-gradient(circle at 30% 25%, #fca5a5, #ef4444 55%, #991b1b)',
+  'radial-gradient(circle at 30% 25%, #fde047, #f59e0b 55%, #b45309)',
+  'radial-gradient(circle at 30% 25%, #6ee7b7, #10b981 55%, #065f46)',
+  'radial-gradient(circle at 30% 25%, #93c5fd, #3b82f6 55%, #1e40af)',
+  'radial-gradient(circle at 30% 25%, #d8b4fe, #8b5cf6 55%, #5b21b6)',
+  'radial-gradient(circle at 30% 25%, #f9a8d4, #ec4899 55%, #9d174d)'
+];
+
+/* AUDIO ENGINE */
+const AudioCtx = window.AudioContext || window.webkitAudioContext;
+let audioCtx = null;
+let introAudio = new Audio(INTRO_FILE);
+let introTriedOnPopup = false;
+
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new AudioCtx();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function stopIntroAudio() {
+  try {
+    if (introAudio && !introAudio.paused) {
+      introAudio.pause();
+      introAudio.currentTime = 0;
+    }
+  } catch (e) {}
+}
+
+function playIntroAudio(fromTopButton = false) {
+  if (!soundOn) {
+    soundOn = true;
+    document.getElementById('soundBtn').textContent = '🔊';
+  }
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  stopIntroAudio();
+  introAudio.currentTime = 0;
+  introAudio.play().catch(() => {
+    if (fromTopButton) {
+      speakText(`नमस्ते ${state.name}! ज्ञानू एआई बाय ऋषि सर के मेरा संसार गेम में आपका स्वागत है!`, 'hi-IN');
+    }
+  });
+}
+
+function tryStartIntroOnFirstTap() {
+  if (!introTriedOnPopup) {
+    introTriedOnPopup = true;
+    playIntroAudio(false);
+  }
+}
+
+function playThemeSound(catId) {
+  if (!soundOn) return;
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    if (catId === 'vehicles') {
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.setValueAtTime(554, now + 0.09);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+      osc.start(now); osc.stop(now + 0.25);
+    } else if (catId === 'animals') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(760, now + 0.14);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+      osc.start(now); osc.stop(now + 0.17);
+    } else {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(523.25, now);
+      osc.frequency.setValueAtTime(659.25, now + 0.07);
+      osc.frequency.setValueAtTime(783.99, now + 0.14);
+      gain.gain.setValueAtTime(0.15, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+      osc.start(now); osc.stop(now + 0.32);
+    }
+  } catch (e) {}
+}
+
+function playWrongSound() {
+  if (!soundOn) return;
+  try {
+    ensureAudio();
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain); gain.connect(audioCtx.destination);
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(220, now);
+    osc.frequency.exponentialRampToValueAtTime(140, now + 0.15);
+    gain.gain.setValueAtTime(0.09, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.start(now); osc.stop(now + 0.2);
+  } catch (e) {}
+}
+
+function playApplause() {
+  if (!soundOn) return;
+  try {
+    ensureAudio();
+    const buf = audioCtx.createBuffer(1, audioCtx.sampleRate * 1.1, audioCtx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.45));
+    const src = audioCtx.createBufferSource();
+    src.buffer = buf;
+    const flt = audioCtx.createBiquadFilter();
+    flt.type = 'bandpass'; flt.frequency.value = 1200;
+    const g = audioCtx.createGain(); g.gain.value = 0.25;
+    src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
+    src.start();
+  } catch (e) {}
+}
+
+function speakText(text, lang = 'hi-IN') {
+  stopIntroAudio();
+  if (!soundOn || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = lang;
+  u.rate = 0.93;
+  u.pitch = 1.06;
+  window.speechSynthesis.speak(u);
+}
+
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+function getCurrentBadge() {
+  for (const b of BADGES) {
+    if (state.stars >= b.stars) return b;
+  }
+  return { icon: '🌱', label: '🌱 नन्हा खोजी' };
+}
+
+function updateHeaderUI() {
+  document.getElementById('kidNameDisplay').textContent = `🎓 ${state.name} ✏️`;
+  document.getElementById('starCount').textContent = state.stars;
+  document.getElementById('kidBadgeChip').textContent = getCurrentBadge().label;
+}
+
+function openNameModal() {
+  stopAutoPlay();
+  document.getElementById('studentNameInput').value = state.name === 'नन्हा उस्ताद' ? '' : state.name;
+  document.getElementById('startModal').classList.remove('hidden');
+}
+
+function startGame() {
+  const inp = document.getElementById('studentNameInput').value.trim();
+  if (inp) state.name = inp;
+  saveState();
+  updateHeaderUI();
+  document.getElementById('startModal').classList.add('hidden');
+  playIntroAudio(false);
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  if (!soundOn) {
+    stopIntroAudio();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+  document.getElementById('soundBtn').textContent = soundOn ? '🔊' : '🔇';
+}
+
+function setLang(lang) {
+  currentLang = lang;
+  document.getElementById('langHi').classList.toggle('active', lang === 'hi');
+  document.getElementById('langEn').classList.toggle('active', lang === 'en');
+  document.getElementById('langBoth').classList.toggle('active', lang === 'both');
+  renderCube();
+  renderGrid();
+}
+
+function renderCategories() {
+  document.getElementById('catStrip').innerHTML = CATEGORIES.map((c, i) => `
+    <button class="cat-pill ${i === currentCatIdx ? 'active' : ''}" onclick="selectCategory(${i})">
+      <span>${c.icon}</span><span>${c.short}</span>
+    </button>
+  `).join('');
+}
+
+function selectCategory(idx) {
+  stopIntroAudio();
+  stopAutoPlay();
+  currentCatIdx = idx;
+  cubeItemIdx = 0;
+  const cat = CATEGORIES[idx];
+  document.documentElement.style.setProperty('--theme-grad', cat.grad);
+  document.documentElement.style.setProperty('--theme-border', cat.border);
+  document.documentElement.style.setProperty('--theme-soft', cat.soft);
+  document.getElementById('catHeading').textContent = cat.title;
+  playThemeSound(cat.id);
+  renderCategories();
+  renderCube();
+  renderGrid();
+  if (currentMode === 'balloon') startBalloonGame();
+}
+
+function switchMode(mode) {
+  stopIntroAudio();
+  stopAutoPlay();
+  stopBalloonGame();
+  currentMode = mode;
+  document.getElementById('dockCube').classList.toggle('active', mode === 'cube');
+  document.getElementById('dockBalloon').classList.toggle('active', mode === 'balloon');
+  document.getElementById('dockGrid').classList.toggle('active', mode === 'grid');
+
+  document.getElementById('cubeArena').style.display = mode === 'cube' ? 'block' : 'none';
+  document.getElementById('balloonArena').classList.toggle('active', mode === 'balloon');
+  document.getElementById('cardsGrid').classList.toggle('active', mode === 'grid');
+
+  playThemeSound(CATEGORIES[currentCatIdx].id);
+  if (mode === 'balloon') startBalloonGame();
+}
+
+/* ================= MODE 1: 3D CUBE (6 DIRECTIONS + 10s AUTO-PLAY) ================= */
+function renderCube() {
+  const cat = CATEGORIES[currentCatIdx];
+  const item = cat.items[cubeItemIdx];
+  const artHtml = renderLocalVisual(item, 'lg');
+
+  const cubeEl = document.getElementById('cube3d');
+  cubeEl.className = `cube-3d ${cat.rot}`;
+
+  document.getElementById('fFront').innerHTML = artHtml;
+  document.getElementById('fBack').innerHTML = artHtml;
+  document.getElementById('fRight').innerHTML = artHtml;
+  document.getElementById('fLeft').innerHTML = artHtml;
+  document.getElementById('fTop').innerHTML = artHtml;
+  document.getElementById('fBottom').innerHTML = artHtml;
+
+  document.getElementById('cubeCounter').textContent = `${cubeItemIdx + 1} / ${cat.items.length} • 👇 3D डिब्बे को छुओ (+1 🌟)`;
+  document.getElementById('cubeHi').style.display = currentLang === 'en' ? 'none' : 'block';
+  document.getElementById('cubeEn').style.display = currentLang === 'hi' ? 'none' : 'block';
+  document.getElementById('cubeHi').textContent = item.hi;
+  document.getElementById('cubeEn').textContent = item.en;
+  document.getElementById('cubeFact').textContent = item.fact;
+}
+
+function spinCube(ev) {
+  stopIntroAudio();
+  const cubeEl = document.getElementById('cube3d');
+  cubeEl.classList.remove('fast-spin');
+  void cubeEl.offsetWidth;
+  cubeEl.classList.add('fast-spin');
+  setTimeout(() => cubeEl.classList.remove('fast-spin'), 880);
+
+  playThemeSound(CATEGORIES[currentCatIdx].id);
+  launchConfetti(16);
+  spawnStarBurst(ev.clientX, ev.clientY, '+1 ⭐');
+  addStars(1);
+  speakCurrentCube();
+}
+
+function stepCube(delta) {
+  stopIntroAudio();
+  const cat = CATEGORIES[currentCatIdx];
+  cubeItemIdx = (cubeItemIdx + delta + cat.items.length) % cat.items.length;
+  playThemeSound(cat.id);
+  renderCube();
+  speakCurrentCube();
+}
+
+function speakCurrentCube() {
+  stopIntroAudio();
+  const item = CATEGORIES[currentCatIdx].items[cubeItemIdx];
+  if (currentLang === 'hi') speakText(`${item.hi}। ${item.fact}`, 'hi-IN');
+  else if (currentLang === 'en') speakText(item.en, 'en-IN');
+  else speakText(`${item.hi}। ${item.en}। ${item.fact}`, 'hi-IN');
+}
+
+/* 10-SECOND AUTO-PLAY MODE FOR KIDS */
+function toggleAutoPlay() {
+  stopIntroAudio();
+  if (autoPlayTimer) {
+    stopAutoPlay();
+  } else {
+    document.getElementById('autoPlayBtn').classList.add('on');
+    document.getElementById('autoPlayBtn').textContent = '⏹ Stop (10s)';
+    speakCurrentCube();
+    autoPlayTimer = setInterval(() => {
+      if (currentMode !== 'cube') { stopAutoPlay(); return; }
+      stepCube(1);
+    }, 10000);
+  }
+}
+
+function stopAutoPlay() {
+  if (autoPlayTimer) clearInterval(autoPlayTimer);
+  autoPlayTimer = null;
+  const btn = document.getElementById('autoPlayBtn');
+  if (btn) { btn.classList.remove('on'); btn.textContent = '▶ Auto (10s)'; }
+}
+
+/* SWIPE LEFT / RIGHT GESTURE */
+function setupSwipeGesture() {
+  const arena = document.getElementById('cubeArena');
+  let touchStartX = 0;
+  arena.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+  }, { passive: true });
+  arena.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].screenX - touchStartX;
+    if (Math.abs(diff) > 45) {
+      stopAutoPlay();
+      stepCube(diff < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+}
+
+/* ================= MODE 2: 3D GLOSSY BALLOON POP ARCADE ================= */
+function startBalloonGame() {
+  stopBalloonGame();
+  document.getElementById('balloonLayer').innerHTML = '';
+  pickNewBalloonTarget();
+  spawnBalloon();
+  balloonInterval = setInterval(spawnBalloon, 1300);
+}
+
+function stopBalloonGame() {
+  if (balloonInterval) clearInterval(balloonInterval);
+  balloonInterval = null;
+}
+
+function pickNewBalloonTarget() {
+  const items = CATEGORIES[currentCatIdx].items;
+  balloonTarget = items[Math.floor(Math.random() * items.length)];
+  const lbl = currentLang === 'en' ? balloonTarget.en : `${balloonTarget.hi} (${balloonTarget.en})`;
+  document.getElementById('balloonTargetText').textContent = `🎈 फोड़ो: "${lbl}"`;
+  speakBalloonTarget();
+}
+
+function speakBalloonTarget() {
+  if (!balloonTarget) return;
+  if (currentLang === 'en') speakText(`Pop ${balloonTarget.en}`, 'en-IN');
+  else speakText(`${balloonTarget.hi} वाला गुब्बारा फोड़ो!`, 'hi-IN');
+}
+
+function spawnShockwave(x, y) {
+  const ring = document.createElement('div');
+  ring.className = 'pop-ring';
+  ring.style.left = x + 'px';
+  ring.style.top = y + 'px';
+  document.body.appendChild(ring);
+  setTimeout(() => ring.remove(), 600);
+}
+
+function spawnBalloon() {
+  if (currentMode !== 'balloon') return;
+  const layer = document.getElementById('balloonLayer');
+  const items = CATEGORIES[currentCatIdx].items;
+  const isTarget = Math.random() < 0.48;
+  const item = isTarget ? balloonTarget : items[Math.floor(Math.random() * items.length)];
+
+  const el = document.createElement('div');
+  el.className = 'balloon-3d';
+  el.style.left = (6 + Math.random() * 68) + '%';
+  el.style.background = BALLOON_GRADS[Math.floor(Math.random() * BALLOON_GRADS.length)];
+
+  // 3D Depth: Near (larger, faster) vs Far (smaller, slower)
+  const depthScale = (0.85 + Math.random() * 0.28).toFixed(2);
+  el.style.setProperty('--b-scale', depthScale);
+  el.style.zIndex = depthScale > 1 ? 8 : 5;
+  const dur = depthScale > 1 ? (5.0 + Math.random() * 1.4) : (6.4 + Math.random() * 1.6);
+  el.style.animationDuration = dur + 's';
+
+  el.innerHTML = `
+    ${renderLocalVisual(item, 'balloon')}
+    <div class="balloon-lbl">${item.hi}</div>
+    <div class="balloon-knot"></div>
+    <svg class="balloon-string" viewBox="0 0 20 40">
+      <path d="M10,0 Q16,10 10,20 T10,40" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="2.5" stroke-linecap="round"/>
+    </svg>
+  `;
+
+  el.onclick = (ev) => {
+    ev.stopPropagation();
+    stopIntroAudio();
+    if (item.en === balloonTarget.en) {
+      playThemeSound('win');
+      spawnShockwave(ev.clientX, ev.clientY);
+      launchConfetti(26);
+      spawnStarBurst(ev.clientX, ev.clientY, '💥 शाबाश! +2 ⭐');
+      addStars(2);
+      el.remove();
+      speakText(`शाबाश ${state.name}! बिल्कुल सही!`, 'hi-IN');
+      setTimeout(pickNewBalloonTarget, 1050);
+    } else {
+      playWrongSound();
+      el.style.transform = 'scale(0.82)';
+      speakText('फिर से देखो!', 'hi-IN');
+    }
+  };
+
+  layer.appendChild(el);
+  setTimeout(() => { if (el.parentNode) el.remove(); }, dur * 1000);
+}
+
+/* ================= MODE 3: BOUNCY REAL-PHOTO CARDS GRID ================= */
+function renderGrid() {
+  const cat = CATEGORIES[currentCatIdx];
+  document.getElementById('cardsGrid').innerHTML = cat.items.map((item, i) => `
+    <div class="evs-card" onclick="onGridCardTap(${i}, event)">
+      ${renderLocalVisual(item, 'sm')}
+      ${currentLang !== 'en' ? `<div class="card-hi">${item.hi}</div>` : ''}
+      ${currentLang !== 'hi' ? `<div class="card-en">${item.en}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function onGridCardTap(i, ev) {
+  stopIntroAudio();
+  const cat = CATEGORIES[currentCatIdx];
+  const item = cat.items[i];
+  playThemeSound(cat.id);
+  spawnStarBurst(ev.clientX, ev.clientY, '+1 ⭐');
+  addStars(1);
+  if (currentLang === 'hi') speakText(`${item.hi}। ${item.fact}`, 'hi-IN');
+  else if (currentLang === 'en') speakText(item.en, 'en-IN');
+  else speakText(`${item.hi}। ${item.en}। ${item.fact}`, 'hi-IN');
+}
+
+/* ================= STARS, BADGES, MILESTONES & SHARE ================= */
+function addStars(n) {
+  const prev = state.stars;
+  state.stars += n;
+  updateHeaderUI();
+  saveState();
+  for (const m of MILESTONES) {
+    if (prev < m && state.stars >= m && !state.reachedMilestones.includes(m)) {
+      state.reachedMilestones.push(m);
+      saveState();
+      const badge = getCurrentBadge();
+      document.getElementById('msBadgeIcon').textContent = badge.icon + '👏🌟';
+      document.getElementById('msTitle').textContent = `शाबाश ${state.name}! ${m} ⭐ पूरे!`;
+      document.getElementById('msText').textContent = `आपको नया बैज मिला है: ${badge.label}!`;
+      document.getElementById('milestoneModal').classList.remove('hidden');
+      playApplause();
+      launchConfetti(36);
+      speakText(`शाबाश ${state.name}! आपने ${m} सितारे पूरे कर लिए हैं!`, 'hi-IN');
+      break;
+    }
+  }
+}
+
+function closeMilestone() { document.getElementById('milestoneModal').classList.add('hidden'); }
+
+function shareScoreWhatsApp() {
+  const badge = getCurrentBadge();
+  const msg = `🌟 *GYANU AI By Rishi Sir — मेरा संसार 3D गेम*\n👧👦 *${state.name}* ने *${state.stars} सितारे (⭐)* और *${badge.label}* बैज जीता!\n\nऐसे ही और मज़ेदार लर्निंग गेम्स के लिए WhatsApp करें: *Rishi Garg (9251477188)*`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function spawnStarBurst(x, y, txt) {
+  const el = document.createElement('div');
+  el.className = 'star-burst';
+  el.textContent = txt;
+  el.style.left = (x || window.innerWidth / 2) + 'px';
+  el.style.top = (y || window.innerHeight / 2) + 'px';
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1000);
+}
+
+function launchConfetti(count = 24) {
+  const colors = ['#f59e0b', '#10b981', '#4f46e5', '#ec4899', '#06b6d4'];
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement('div');
+    el.className = 'confetti-piece';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+    el.style.animationDuration = (1.2 + Math.random() * 1.1) + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 2400);
+  }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  updateHeaderUI();
+  setupSwipeGesture();
+  selectCategory(0);
+  setTimeout(() => { playIntroAudio(false); }, 350);
+});
+</script>
+</body>
+</html>
