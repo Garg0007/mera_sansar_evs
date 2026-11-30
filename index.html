@@ -1000,7 +1000,7 @@ function renderLocalVisual(item, sizeType = 'lg') {
     return item.svg.replace('<svg ', `<svg width="${dim}" height="${dim}" `);
   }
   const frameCls = sizeType === 'lg' ? 'photo-frame-lg' : (sizeType === 'balloon' ? 'photo-frame-balloon' : 'photo-frame-sm');
-  const localSrc = `images/${item.img}`;
+  const localSrc = item.img;
   const fallback = twemojiUrl(item.ico);
   return `
     <div class="${frameCls}">
